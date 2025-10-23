@@ -24,4 +24,24 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* カスタムグレー色の追加 */
+  .bg-gray-850 {
+    background-color: #1a1f2e;
+  }
+
+  .from-gray-850 {
+    --tw-gradient-from: #1a1f2e var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(26 31 46 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+
+  .to-gray-850 {
+    --tw-gradient-to: #1a1f2e var(--tw-gradient-to-position);
+  }
+
+  .via-gray-850 {
+    --tw-gradient-to: rgb(26 31 46 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), #1a1f2e var(--tw-gradient-via-position), var(--tw-gradient-to);
+  }
 }

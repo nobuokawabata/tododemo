@@ -136,14 +136,14 @@ export default function TodoList() {
     <div className="w-full max-w-2xl mx-auto p-6">
       {/* ヘッダー */}
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 dark:text-gray-100 flex-1 text-center">
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent flex-1 text-center drop-shadow-sm">
           ToDoリスト
         </h1>
 
         {/* テーマ切り替えボタン */}
         <button
           onClick={toggleTheme}
-          className="p-3 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+          className="p-3 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-700 transition-all duration-300 shadow-lg hover:shadow-xl"
           aria-label="テーマ切り替え"
         >
           {isDarkMode ? (
@@ -181,7 +181,7 @@ export default function TodoList() {
       </div>
 
       {/* 入力エリア */}
-      <div className="mb-6">
+      <div className="mb-6 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl">
         <div className="flex gap-2 mb-3">
           <input
             type="text"
@@ -189,11 +189,11 @@ export default function TodoList() {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="新しいタスクを入力..."
-            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+            className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white transition-all duration-300 shadow-sm focus:shadow-lg"
           />
           <button
             onClick={addTodo}
-            className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+            className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:scale-105"
           >
             追加
           </button>
@@ -204,30 +204,30 @@ export default function TodoList() {
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">優先度:</span>
           <button
             onClick={() => setPriority('high')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-4 py-2 rounded-xl font-semibold transition-all duration-300 ${
               priority === 'high'
-                ? 'bg-red-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg shadow-red-500/50 scale-105'
+                : 'bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 dark:from-gray-700 dark:to-gray-800 dark:text-gray-300 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-700 shadow-md'
             }`}
           >
             高
           </button>
           <button
             onClick={() => setPriority('medium')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-4 py-2 rounded-xl font-semibold transition-all duration-300 ${
               priority === 'medium'
-                ? 'bg-yellow-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white shadow-lg shadow-yellow-500/50 scale-105'
+                : 'bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 dark:from-gray-700 dark:to-gray-800 dark:text-gray-300 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-700 shadow-md'
             }`}
           >
             中
           </button>
           <button
             onClick={() => setPriority('low')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-4 py-2 rounded-xl font-semibold transition-all duration-300 ${
               priority === 'low'
-                ? 'bg-green-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg shadow-green-500/50 scale-105'
+                : 'bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 dark:from-gray-700 dark:to-gray-800 dark:text-gray-300 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-700 shadow-md'
             }`}
           >
             低
@@ -237,33 +237,33 @@ export default function TodoList() {
 
       {/* フィルターボタン */}
       {todos.length > 0 && (
-        <div className="flex gap-2 mb-4 justify-center">
+        <div className="flex gap-2 mb-6 justify-center">
           <button
             onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 ${
               filter === 'all'
-                ? 'bg-purple-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/50 scale-105'
+                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:shadow-lg border-2 border-gray-200 dark:border-gray-700'
             }`}
           >
             すべて
           </button>
           <button
             onClick={() => setFilter('active')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 ${
               filter === 'active'
-                ? 'bg-purple-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/50 scale-105'
+                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:shadow-lg border-2 border-gray-200 dark:border-gray-700'
             }`}
           >
             未完了
           </button>
           <button
             onClick={() => setFilter('completed')}
-            className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            className={`px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 ${
               filter === 'completed'
-                ? 'bg-purple-500 text-white'
-                : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/50 scale-105'
+                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:shadow-lg border-2 border-gray-200 dark:border-gray-700'
             }`}
           >
             完了済み
@@ -272,15 +272,19 @@ export default function TodoList() {
       )}
 
       {/* タスクリスト */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         {todos.length === 0 ? (
-          <p className="text-center text-gray-500 dark:text-gray-400 py-8">
-            タスクがありません。上のフォームから追加してください。
-          </p>
+          <div className="text-center p-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 rounded-2xl shadow-inner">
+            <p className="text-gray-500 dark:text-gray-400 text-lg">
+              タスクがありません。上のフォームから追加してください。
+            </p>
+          </div>
         ) : filteredTodos.length === 0 ? (
-          <p className="text-center text-gray-500 dark:text-gray-400 py-8">
-            該当するタスクがありません。
-          </p>
+          <div className="text-center p-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 rounded-2xl shadow-inner">
+            <p className="text-gray-500 dark:text-gray-400 text-lg">
+              該当するタスクがありません。
+            </p>
+          </div>
         ) : (
           <AnimatePresence mode="popLayout">
             {filteredTodos.map((todo) => (
@@ -294,19 +298,19 @@ export default function TodoList() {
                   duration: 0.3,
                   ease: 'easeOut',
                 }}
-                className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md transition-shadow"
+                className="flex items-center gap-3 p-5 bg-gradient-to-r from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 border-2 border-gray-200 dark:border-gray-700 rounded-2xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 shadow-lg"
               >
                 {/* チェックボックス */}
                 <input
                   type="checkbox"
                   checked={todo.completed}
                   onChange={() => toggleTodo(todo.id)}
-                  className="w-5 h-5 cursor-pointer"
+                  className="w-5 h-5 cursor-pointer accent-purple-600 rounded"
                 />
 
                 {/* 優先度バッジ */}
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-bold ${getPriorityStyle(
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold shadow-md ${getPriorityStyle(
                     todo.priority
                   )}`}
                 >
@@ -318,7 +322,7 @@ export default function TodoList() {
                   className={`flex-1 ${
                     todo.completed
                       ? 'line-through text-gray-400 dark:text-gray-500'
-                      : 'text-gray-800 dark:text-gray-200'
+                      : 'text-gray-800 dark:text-gray-200 font-medium'
                   }`}
                 >
                   {todo.text}
@@ -327,7 +331,7 @@ export default function TodoList() {
                 {/* 削除ボタン */}
                 <button
                   onClick={() => deleteTodo(todo.id)}
-                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors font-semibold"
+                  className="px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:scale-105"
                 >
                   削除
                 </button>
@@ -339,8 +343,8 @@ export default function TodoList() {
 
       {/* 統計情報 */}
       {todos.length > 0 && (
-        <div className="mt-6 text-center text-gray-600 dark:text-gray-400">
-          <p>
+        <div className="mt-8 p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-850 rounded-2xl shadow-lg text-center">
+          <p className="text-gray-700 dark:text-gray-300 font-medium">
             全{todos.length}件 | 完了: {todos.filter((t) => t.completed).length}
             件 | 未完了: {todos.filter((t) => !t.completed).length}件
           </p>
