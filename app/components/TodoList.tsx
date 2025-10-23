@@ -15,12 +15,23 @@ export default function TodoList() {
   const [inputValue, setInputValue] = useState('');
   const [priority, setPriority] = useState<'high' | 'medium' | 'low'>('medium');
   const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   // ローカルストレージからデータを読み込む
   useEffect(() => {
     const savedTodos = localStorage.getItem('todos');
     if (savedTodos) {
       setTodos(JSON.parse(savedTodos));
+    }
+
+    // テーマの読み込み
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      setIsDarkMode(true);
+      document.documentElement.classList.add('dark');
+    } else {
+      setIsDarkMode(false);
+      document.documentElement.classList.remove('dark');
     }
   }, []);
 
@@ -68,6 +79,20 @@ export default function TodoList() {
     }
   };
 
+  // テーマの切り替え
+  const toggleTheme = () => {
+    const newTheme = !isDarkMode;
+    setIsDarkMode(newTheme);
+
+    if (newTheme) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
+
   // 優先度に応じたスタイルを返す
   const getPriorityStyle = (priority: 'high' | 'medium' | 'low') => {
     switch (priority) {
@@ -109,9 +134,51 @@ export default function TodoList() {
 
   return (
     <div className="w-full max-w-2xl mx-auto p-6">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-800 dark:text-gray-100">
-        ToDoリスト
-      </h1>
+      {/* ヘッダー */}
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-4xl font-bold text-gray-800 dark:text-gray-100 flex-1 text-center">
+          ToDoリスト
+        </h1>
+
+        {/* テーマ切り替えボタン */}
+        <button
+          onClick={toggleTheme}
+          className="p-3 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+          aria-label="テーマ切り替え"
+        >
+          {isDarkMode ? (
+            // 太陽アイコン（ライトモードに切り替え）
+            <svg
+              className="w-6 h-6 text-yellow-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+          ) : (
+            // 月アイコン（ダークモードに切り替え）
+            <svg
+              className="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              />
+            </svg>
+          )}
+        </button>
+      </div>
 
       {/* 入力エリア */}
       <div className="mb-6">
